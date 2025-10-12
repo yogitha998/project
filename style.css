@@ -1,0 +1,101 @@
+/* Floating animation for text */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* Rain drops */
+.rain-drop {
+  position: absolute;
+  top: -10px;
+  width: 3px;
+  height: 15px;
+  background: linear-gradient(to bottom, #4fc3f7, #81d4fa);
+  border-radius: 50%;
+  animation: rainFall linear infinite;
+}
+@keyframes rainFall { to { transform: translateY(100vh); opacity: 0; } }
+
+/* Clouds with soft colorful gradient */
+.cloud {
+  position: absolute;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #cfd8dc);
+  border-radius: 50%;
+  width: 220px;
+  height: 70px;
+  opacity: 0.9;
+  animation: cloudMove linear infinite;
+  filter: blur(3px);
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #cfd8dc);
+  border-radius: 50%;
+}
+.cloud::before { width: 130px; height: 70px; top: -20px; left: 0; }
+.cloud::after { width: 150px; height: 80px; top: -10px; left: 60px; }
+@keyframes cloudMove { from { transform: translateX(-250px); } to { transform: translateX(120vw); } }
+
+/* Snowflakes */
+.snowflake {
+  position: absolute;
+  top: -10px;
+  width: 6px; height: 6px;
+  background: #e0f7fa;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: snowFall linear infinite;
+}
+@keyframes snowFall { to { transform: translateY(100vh); opacity: 0; } }
+
+/* Lightning */
+@keyframes lightning {
+  0%,19%,21%,23%,25%,54%,56%,100% { opacity: 0; }
+  20%,22%,24%,55% { opacity: 1; }
+}
+.lightning {
+  position: fixed;
+  top:0; left:0;
+  width:100vw; height:100vh;
+  background: rgba(255,255,255,0.8);
+  opacity:0;
+  z-index:999;
+  pointer-events:none;
+  animation: lightning 1s infinite;
+}
+
+/* Colorful background gradients */
+.bg-day { animation: dayGradient 20s ease-in-out infinite alternate; }
+.bg-night { animation: nightGradient 20s ease-in-out infinite alternate; }
+.bg-sunset { animation: sunsetGradient 20s ease-in-out infinite alternate; }
+
+@keyframes dayGradient {
+  0% { background: linear-gradient(to top, #6dd5fa, #2193b0); }
+  50% { background: linear-gradient(to top, #89f7fe, #66a6ff); }
+  100% { background: linear-gradient(to top, #6dd5fa, #2193b0); }
+}
+@keyframes nightGradient {
+  0% { background: linear-gradient(to top, #2c3e50, #4ca1af); }
+  50% { background: linear-gradient(to top, #1c1c1c, #34495e); }
+  100% { background: linear-gradient(to top, #2c3e50, #4ca1af); }
+}
+@keyframes sunsetGradient {
+  0% { background: linear-gradient(to top, #ff7e5f, #feb47b); }
+  50% { background: linear-gradient(to top, #ff6a88, #ff99ac); }
+  100% { background: linear-gradient(to top, #ff7e5f, #feb47b); }
+}
+
+/* Forecast cards colorful */
+.forecast-day {
+  background: linear-gradient(to top right, #ffe0ac, #ffb3b3);
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.forecast-day:hover {
+  transform: translateY(-5px) rotate(-2deg);
+  box-shadow: 0 6px 30px rgba(0,0,0,0.7);
+}
